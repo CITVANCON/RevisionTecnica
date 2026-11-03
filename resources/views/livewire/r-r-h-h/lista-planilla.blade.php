@@ -53,12 +53,12 @@
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-gray-100 text-xs font-bold uppercase text-gray-500 border-b whitespace-nowrap">
-                            <th class="px-3 py-4 min-w-[300px]">TRABAJADOR</th>
+                            <th class="px-3 py-4 min-w-[280px]">TRABAJADOR</th>
                             <th class="px-2 py-4 text-center">INGRESO</th>
                             <th class="px-2 py-4 text-right">SUELDOS (B / N / Q)</th>
                             <th class="px-2 py-4 text-right text-green-600">EXTRAS</th>
                             <th class="px-2 py-4 text-right text-red-600">DSCTOS.</th>
-                            <th class="px-2 py-4 text-left min-w-[300px]">OBSERVACIÓN</th>
+                            <th class="px-2 py-4 text-left min-w-[220px]">OBSERVACIÓN</th>
                             <th class="px-2 py-4 text-center min-w-[100px]">N° CUENTA</th>
                             <th class="px-2 py-4 text-center bg-green-800 text-white">TOTAL</th>
                             <th class="px-2 py-4 text-center bg-yellow-600 text-white">BANCO 1Q</th>
