@@ -76,6 +76,7 @@
                                     <th class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Placa</th>
                                     <th class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Hora de Captura (Línea)</th>
                                     <th class="px-4 py-3 text-center text-xs font-bold text-gray-600 uppercase tracking-wider">Estado de Inspección</th>
+                                    {{--<th class="px-4 py-3 text-center text-xs font-bold text-gray-600 uppercase tracking-wider">Observaciones</th>--}}
                                 </tr>
                             </thead>
                             <tbody class="text-sm">
@@ -98,6 +99,7 @@
                                             </span>
                                         @endif
                                     </td>
+                                    {{--<td class="px-4 py-3 uppercase text-center text-xs text-gray-700 font-medium">{{ $item['observacion'] ?? NULL }}</td>--}}
                                 </tr>
                                 @empty
                                 <tr>
@@ -200,7 +202,8 @@
                                         <th class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Categoría</th>
                                         <th class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Tipo Atencion</th>
                                         <th class="px-4 py-3 text-right text-xs font-bold text-gray-600 uppercase tracking-wider">Monto Cobrado</th>
-                                        <th class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Detalle de Alerta</th>
+                                        <th class="px-4 py-3 text-center text-xs font-bold text-gray-600 uppercase tracking-wider">Observaciones</th>
+                                        <th class="px-4 py-3 text-center text-xs font-bold text-gray-600 uppercase tracking-wider">Detalle de Alerta</th>
                                     </tr>
                                 </thead>
                                 <tbody class="text-sm">
@@ -210,6 +213,7 @@
                                         <td class="px-4 py-3 text-gray-700 font-semibold">{{ $alerta['categoria'] }}</td>
                                         <td class="px-4 py-3 text-gray-700 font-semibold">{{ $alerta['tipo_atencion'] }}</td>
                                         <td class="px-4 py-3 text-right font-bold text-gray-900">S/ {{ number_format($alerta['monto'], 2) }}</td>
+                                        <td class="px-4 py-3 text-gray-700 font-semibold">{{ $alerta['observacion'] }}</td>
                                         <td class="px-4 py-3">
                                             <span class="px-2 py-1 text-xs rounded font-bold {{ $alerta['tipo'] == 'subcobro' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800' }}">
                                                 {{ strtoupper($alerta['tipo']) }}: {{ $alerta['mensaje'] }}

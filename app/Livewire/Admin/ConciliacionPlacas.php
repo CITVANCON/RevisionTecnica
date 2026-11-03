@@ -68,6 +68,7 @@ class ConciliacionPlacas extends Component
                     'monto' => $insp->monto_total,
                     'categoria' => $insp->categoria_vehiculo,
                     'tipo_atencion' => $insp->tipo_atencion,
+                    'observacion' => $insp->observaciones,
                     'auditoria_tarifa' => $estadoTarifa
                 ];
 
@@ -76,6 +77,7 @@ class ConciliacionPlacas extends Component
                         'placa' => $insp->placa_vehiculo,
                         'categoria' => $insp->categoria_vehiculo,
                         'tipo_atencion' => $insp->tipo_atencion,
+                        'observacion' => $insp->observaciones,
                         'monto' => $insp->monto_total,
                         'tipo' => $estadoTarifa['estado'], // subcobro o sobrecobro
                         'mensaje' => $estadoTarifa['mensaje']

@@ -49,19 +49,20 @@
 
         <!-- Tabla de planillas -->
         @if ($planillas->count())
-            <div class="overflow-x-auto bg-white rounded-lg border border-gray-300">
-                <table class="min-w-full leading-normal">
+            <div class="overflow-x-auto bg-white rounded-lg border border-gray-300 shadow-sm">
+                <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="bg-gray-100 text-left text-xs font-bold uppercase text-gray-500 border-b whitespace-nowrap">
-                            <th class="px-3 py-4">TRABAJADOR</th>
+                        <tr class="bg-gray-100 text-xs font-bold uppercase text-gray-500 border-b whitespace-nowrap">
+                            <th class="px-3 py-4 min-w-[300px]">TRABAJADOR</th>
                             <th class="px-2 py-4 text-center">INGRESO</th>
-                            <th class="px-2 py-4 text-right">BASE</th> <th class="px-2 py-4 text-right text-green-600">EXTRAS</th>
+                            <th class="px-2 py-4 text-right">SUELDOS (B / N / Q)</th>
+                            <th class="px-2 py-4 text-right text-green-600">EXTRAS</th>
                             <th class="px-2 py-4 text-right text-red-600">DSCTOS.</th>
-                            <th class="px-2 py-4 text-left w-62 min-w-[220px]">OBSERVACIÓN</th>
-                            <th class="px-2 py-4 text-center">N° CUENTA</th>
-                            <th class="px-1 py-4 text-center bg-green-800 text-white">TOTAL</th>
-                            <th class="px-1 py-4 text-center bg-yellow-600 text-white">BANCO 1Q</th>
-                            <th class="px-1 py-4 text-center bg-green-700 text-white">EFECTIVO</th>
+                            <th class="px-2 py-4 text-left min-w-[300px]">OBSERVACIÓN</th>
+                            <th class="px-2 py-4 text-center min-w-[100px]">N° CUENTA</th>
+                            <th class="px-2 py-4 text-center bg-green-800 text-white">TOTAL</th>
+                            <th class="px-2 py-4 text-center bg-yellow-600 text-white">BANCO 1Q</th>
+                            <th class="px-2 py-4 text-center bg-green-700 text-white">EFECTIVO</th>
                             <th class="px-2 py-4 text-center">PAGADO</th>
                             <th class="px-3 py-4 text-center">BOLETAS</th>
                         </tr>
@@ -76,8 +77,16 @@
                                 <td class="px-2 py-3 text-center text-xs text-gray-500">
                                     {{ \Carbon\Carbon::parse($item->contrato->fecha_ingreso)->format('d/m/y') }}
                                 </td>
+                                {{-- 
                                 <td class="px-2 py-3 text-right text-xs whitespace-nowrap">
                                     S/ {{ number_format($item->sueldo_base, 2) }}
+                                </td>
+                                --}}
+                                <!-- Sueldos Agrupados (Bruto, Neto, Quincena) -->
+                                <td class="px-3 py-2 text-right text-xs whitespace-nowrap">
+                                    <div class="text-gray-700"><span class="text-gray-400">Bruto:</span> S/ {{ number_format(optional($item->contrato)->sueldo_bruto ?? 0, 2) }}</div>
+                                    <div class="text-gray-700"><span class="text-gray-400">Neto:</span> S/ {{ number_format(optional($item->contrato)->sueldo_neto ?? 0, 2) }}</div>
+                                    <div class="text-indigo-600 font-medium"><span class="text-gray-400">Quincena:</span> {{ $item->sueldo_base ? 'S/ ' . number_format($item->sueldo_base, 2) : '-' }}</div>
                                 </td>
                                 <td class="px-2 py-3 text-right text-xs text-green-600 whitespace-nowrap">
                                     +{{ number_format($item->horas_extras + $item->movilidad + $item->otros_ingresos + $item->asignacion_familiar, 2) }}
@@ -85,7 +94,7 @@
                                 <td class="px-2 py-3 text-right text-xs text-red-600 whitespace-nowrap">
                                     -{{ number_format($item->otros_descuentos, 2) }}
                                 </td>
-                                <td class="px-2 py-3 w-52 min-w-[220px] max-w-[280px]">
+                                <td class="px-2 py-3 min-w-[200px] max-w-[260px]">
                                     <div class="flex flex-col gap-1">
                                         @if($item->observacion)
                                             <span class="text-gray-500 italic text-[11px] block mb-1 leading-tight break-words">
@@ -130,24 +139,20 @@
                                         </div>
                                     </div>
                                 </td>
-                                <td class="px-2 py-3 text-center font-mono text-[13px] text-gray-600">
+                                <td class="px-2 py-3 text-center font-mono text-[13px] text-gray-600 whitespace-nowrap">
                                     {{ $item->contrato->user->numero_cuenta ?? '-' }}
                                 </td>
-                                <td class="px-2 py-3 text-center font-black bg-green-800 text-white text-sm whitespace-nowrap">
+                                <td class="px-2 py-3 text-center font-black bg-green-800 text-white text-sm whitespace-nowrap w-28">
                                     S/ {{ number_format($item->total_pagado, 2) }}
                                 </td>
-                                <td class="px-2 py-3 text-center font-black bg-yellow-600 text-white text-sm whitespace-nowrap">
+                                <td class="px-2 py-3 text-center font-black bg-yellow-600 text-white text-sm whitespace-nowrap w-28">
                                     S/ {{ number_format($item->pago_banco, 2) }}
                                 </td>
-                                <td class="px-2 py-3 text-center font-black bg-green-700 text-white text-sm whitespace-nowrap">
+                                <td class="px-2 py-3 text-center font-black bg-green-700 text-white text-sm whitespace-nowrap w-28">
                                     S/ {{ number_format($item->pago_efectivo, 2) }}
                                 </td>
                                 <td class="px-2 py-3 text-center">
-                                    <x-checkbox
-                                        wire:click="togglePago({{ $item->id }})"
-                                        :checked="$item->estado_pago"
-                                        class="w-4 h-4 text-indigo-600"
-                                    />
+                                    <x-checkbox wire:click="togglePago({{ $item->id }})" :checked="$item->estado_pago" class="w-4 h-4 text-indigo-600"/>
                                 </td>
                                 <td class="px-3 py-3 text-center">
                                     <div class="flex justify-center space-x-1">
