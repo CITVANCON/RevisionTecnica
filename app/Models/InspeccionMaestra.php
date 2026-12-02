@@ -76,6 +76,16 @@ class InspeccionMaestra extends Model
         return $this->belongsTo(Vendedor::class, 'vendedor_id');
     }
 
+    public function notificacionesWhatsapp()
+    {
+        return $this->hasMany(NotificacionWhatsapp::class, 'inspeccion_maestra_id');
+    }
+
+    public function ultimaNotificacionWhatsapp()
+    {
+        return $this->hasOne(NotificacionWhatsapp::class, 'inspeccion_maestra_id')->latestOfMany();
+    }
+
     // Atributo para verificar el saldo pendiente
     public function getSaldoPendienteAttribute()
     {

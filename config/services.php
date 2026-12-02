@@ -39,4 +39,10 @@ return [
         'token' => env('APIS_PERU_TOKEN'),
     ],
 
+    'whatsapp' => [
+        'url'       => env('WHATSAPP_SERVICE_URL', 'http://127.0.0.1:3000'),
+        'delay_min' => (int) env('WHATSAPP_DELAY_MIN', 8),
+        'delay_max' => (int) env('WHATSAPP_DELAY_MAX', 16),
+    ],
+
 ];
